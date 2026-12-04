@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Контакт — CRM для Instagram</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">◎</span> Контакт<span class="brand-dot">.</span></div>
+    <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+    <nav aria-label="Разделы CRM">
+      <button class="nav active" id="all" type="button" aria-pressed="true"><span aria-hidden="true">▤</span> Все контакты</button>
+      <button class="nav" id="due" type="button" aria-pressed="false"><span aria-hidden="true">◷</span> Пора написать</button>
+    </nav>
+    <div class="sidebar-foot"><span aria-hidden="true">●</span> Данные в этом браузере</div>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow"><span aria-hidden="true">◎</span> INSTAGRAM CRM</div>
+        <h1 id="page-title">Контакты</h1>
+        <p>Ведите переписку и отслеживайте интерес к созданию сайта.</p>
+      </div>
+      <button class="primary" id="add" type="button"><span aria-hidden="true">＋</span> Добавить контакт</button>
+    </header>
+    <section class="stats" aria-label="Сводка по контактам">
+      <div class="stat"><span class="stat-icon total" aria-hidden="true">▤</span><span>Всего контактов<strong id="count-total">0</strong></span></div>
+      <div class="stat"><span class="stat-icon interest" aria-hidden="true">↗</span><span>Интересуются<strong id="count-interest">0</strong></span></div>
+      <div class="stat"><span class="stat-icon agreed" aria-hidden="true">✓</span><span>Согласились<strong id="count-agreed">0</strong></span></div>
+    </section>
+    <section class="panel" aria-labelledby="list-title">
+      <div class="toolbar">
+        <h2 id="list-title">Список контактов</h2>
+        <div class="filters">
+          <input type="search" id="search" aria-label="Поиск контактов" placeholder="Поиск контактов…">
+          <select id="filter" aria-label="Фильтр по статусу"><option value="">Все статусы</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Instagram</th><th>Статус</th><th>Ответ клиента</th><th>Следующий контакт</th><th><span class="sr-only">Действия</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="empty" id="empty">
+        <div class="empty-icon" aria-hidden="true">◎</div>
+        <h3 id="empty-title"></h3>
+        <p id="empty-text"></p>
+        <button id="empty-add" class="secondary" type="button">Добавить контакт</button>
+      </div>
+      <div class="panel-foot" id="result-count"></div>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="contact-form">
+      <div class="dialog-head"><h2 id="editor-title">Добавить контакт</h2><button class="icon" id="close" type="button" aria-label="Закрыть">×</button></div>
+      <label>Имя пользователя Instagram
+        <input name="username" required maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" placeholder="@username" autocomplete="off">
+      </label>
+      <label>Статус <select name="status"></select></label>
+      <label>Ответ клиента <textarea name="reply" rows="3" maxlength="4000" placeholder="Что ответил клиент?"></textarea></label>
+      <label>Следующий шаг <input name="nextStep" maxlength="200" placeholder="Например, отправить примеры работ"></label>
+      <label>Дата следующего контакта <input type="date" name="followUp"></label>
+      <p class="error" id="form-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button type="button" id="delete" class="danger" hidden>Удалить</button>
+        <button type="button" id="cancel" class="secondary">Отмена</button>
+        <button class="primary" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
