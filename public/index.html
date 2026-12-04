@@ -3,69 +3,96 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f1">
   <title>Контакт — CRM для Instagram</title>
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <aside class="sidebar">
-    <div class="brand"><span class="logo" aria-hidden="true">◎</span> Контакт<span class="brand-dot">.</span></div>
-    <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
-    <nav aria-label="Разделы CRM">
-      <button class="nav active" id="all" type="button" aria-pressed="true"><span aria-hidden="true">▤</span> Все контакты</button>
-      <button class="nav" id="due" type="button" aria-pressed="false"><span aria-hidden="true">◷</span> Пора написать</button>
-    </nav>
-    <div class="sidebar-foot"><span aria-hidden="true">●</span> Данные в этом браузере</div>
-  </aside>
-  <main>
-    <header>
-      <div>
-        <div class="eyebrow"><span aria-hidden="true">◎</span> INSTAGRAM CRM</div>
-        <h1 id="page-title">Контакты</h1>
-        <p>Ведите переписку и отслеживайте интерес к созданию сайта.</p>
+  <header class="masthead">
+    <div class="masthead-inner container">
+      <div class="brand" aria-label="Контакт"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Контакт<span class="brand-period">.</span></div>
+      <nav aria-label="Разделы CRM">
+        <button class="nav" id="all" type="button" aria-pressed="true"><i class="glyph book" aria-hidden="true"></i>Контакты</button>
+        <button class="nav" id="due" type="button" aria-pressed="false"><i class="glyph clock" aria-hidden="true"></i>Пора написать <span id="due-count" class="nav-count" hidden></span></button>
+      </nav>
+      <span class="storage"><i aria-hidden="true"></i>Данные в этом браузере</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="hero" aria-labelledby="page-title">
+      <img class="hero-art" src="assets/card-index.webp" alt="" fetchpriority="high">
+      <div class="hero-content">
+        <div class="channel"><i class="glyph instagram" aria-hidden="true"></i>Instagram CRM</div>
+        <h1 id="page-title">База контактов</h1>
+        <p id="page-description">Клиенты, их ответы и следующие шаги в переписке.</p>
+        <button class="primary" id="add" type="button"><i class="glyph plus" aria-hidden="true"></i>Добавить контакт</button>
       </div>
-      <button class="primary" id="add" type="button"><span aria-hidden="true">＋</span> Добавить контакт</button>
-    </header>
-    <section class="stats" aria-label="Сводка по контактам">
-      <div class="stat"><span class="stat-icon total" aria-hidden="true">▤</span><span>Всего контактов<strong id="count-total">0</strong></span></div>
-      <div class="stat"><span class="stat-icon interest" aria-hidden="true">↗</span><span>Интересуются<strong id="count-interest">0</strong></span></div>
-      <div class="stat"><span class="stat-icon agreed" aria-hidden="true">✓</span><span>Согласились<strong id="count-agreed">0</strong></span></div>
     </section>
+
+    <section class="stats" aria-label="Сводка и быстрые фильтры">
+      <button class="stat" type="button" data-status="" aria-pressed="true">
+        <span class="stat-icon total"><i class="glyph book" aria-hidden="true"></i></span>
+        <span class="stat-body"><span class="stat-label">Всего контактов</span><strong id="count-total">0</strong></span>
+      </button>
+      <button class="stat" type="button" data-status="waiting" aria-pressed="false">
+        <span class="stat-icon waiting"><i class="glyph chat" aria-hidden="true"></i></span>
+        <span class="stat-body"><span class="stat-label">Жду ответа</span><strong id="count-waiting">0</strong></span>
+      </button>
+      <button class="stat" type="button" data-status="interested" aria-pressed="false">
+        <span class="stat-icon interested"><i class="glyph spark" aria-hidden="true">✦</i></span>
+        <span class="stat-body"><span class="stat-label">Интересуются</span><strong id="count-interest">0</strong></span>
+      </button>
+      <button class="stat" type="button" data-status="agreed" aria-pressed="false">
+        <span class="stat-icon agreed"><i class="glyph check" aria-hidden="true"></i></span>
+        <span class="stat-body"><span class="stat-label">Согласились</span><strong id="count-agreed">0</strong></span>
+      </button>
+    </section>
+
     <section class="panel" aria-labelledby="list-title">
       <div class="toolbar">
-        <h2 id="list-title">Список контактов</h2>
+        <div class="list-heading"><h2 id="list-title">Список контактов</h2><span id="result-count" aria-live="polite"></span></div>
         <div class="filters">
-          <input type="search" id="search" aria-label="Поиск контактов" placeholder="Поиск контактов…">
-          <select id="filter" aria-label="Фильтр по статусу"><option value="">Все статусы</option></select>
+          <label class="search-control"><i class="glyph search" aria-hidden="true"></i><input type="search" id="search" aria-label="Поиск контактов" placeholder="Поиск контактов"></label>
+          <div class="select-control"><select id="filter" aria-label="Фильтр по статусу"><option value="">Все статусы</option></select></div>
         </div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Instagram</th><th>Статус</th><th>Ответ клиента</th><th>Следующий контакт</th><th><span class="sr-only">Действия</span></th></tr></thead>
+          <thead><tr><th>Аккаунт Instagram</th><th>Статус</th><th>Ответ клиента</th><th>Следующий контакт</th><th><span class="sr-only">Действия</span></th></tr></thead>
           <tbody id="rows"></tbody>
         </table>
       </div>
       <div class="empty" id="empty">
-        <div class="empty-icon" aria-hidden="true">◎</div>
+        <div class="card-stack" aria-hidden="true"><span><b>@</b><i></i></span></div>
         <h3 id="empty-title"></h3>
         <p id="empty-text"></p>
-        <button id="empty-add" class="secondary" type="button">Добавить контакт</button>
+        <button id="empty-add" class="secondary" type="button"><i class="glyph plus" aria-hidden="true"></i>Добавить контакт</button>
+        <button id="reset" class="secondary" type="button" hidden>Сбросить фильтры</button>
       </div>
-      <div class="panel-foot" id="result-count"></div>
     </section>
     <p id="notice" role="status"></p>
   </main>
 
+  <template id="contact-row">
+    <tr>
+      <td class="account-cell"><a class="profile" target="_blank" rel="noopener noreferrer"><span class="avatar" aria-hidden="true"></span><span class="handle"></span></a></td>
+      <td class="status-cell"><span class="pill"></span></td>
+      <td class="reply-cell"><span class="mobile-label" aria-hidden="true">Ответ клиента</span><span class="reply"></span></td>
+      <td class="next-cell"><span class="mobile-label" aria-hidden="true">Следующий контакт</span><time></time><span class="next-step"></span></td>
+      <td class="action-cell"><button type="button" class="edit">Изменить</button></td>
+    </tr>
+  </template>
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="contact-form">
-      <div class="dialog-head"><h2 id="editor-title">Добавить контакт</h2><button class="icon" id="close" type="button" aria-label="Закрыть">×</button></div>
-      <label>Имя пользователя Instagram
-        <input name="username" required maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" placeholder="@username" autocomplete="off">
-      </label>
-      <label>Статус <select name="status"></select></label>
-      <label>Ответ клиента <textarea name="reply" rows="3" maxlength="4000" placeholder="Что ответил клиент?"></textarea></label>
-      <label>Следующий шаг <input name="nextStep" maxlength="200" placeholder="Например, отправить примеры работ"></label>
-      <label>Дата следующего контакта <input type="date" name="followUp"></label>
+      <div class="dialog-head"><h2 id="editor-title">Добавить контакт</h2><button class="close" id="close" type="button" aria-label="Закрыть">×</button></div>
+      <div class="form-fields">
+        <label>Аккаунт Instagram<input name="username" required maxlength="31" pattern="@?[A-Za-z0-9._]{1,30}" placeholder="@username" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+        <label>Статус<select name="status"></select></label>
+        <label class="wide">Ответ клиента<textarea name="reply" rows="3" maxlength="4000" placeholder="Что ответил клиент?"></textarea></label>
+        <label class="wide">Следующий шаг<input name="nextStep" maxlength="200" placeholder="Например, отправить портфолио"></label>
+        <label class="wide">Дата следующего контакта<input type="date" name="followUp"></label>
+      </div>
       <p class="error" id="form-error" role="alert"></p>
       <div class="dialog-actions">
         <button type="button" id="delete" class="danger" hidden>Удалить</button>
